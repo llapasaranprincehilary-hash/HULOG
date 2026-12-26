@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123a7a"><title>Hulog: TVS King tracker</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<div id="welcome"><p id="hello"></p><blockquote id="verse"></blockquote><cite id="ref"></cite><button id="start">Start today’s journey</button></div>
+<main>
+<header><h1>Hulog</h1><input type="month" id="month" aria-label="Month"><button type="button" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></header>
+<section id="plate"><span>Still needed</span><strong id="left"></strong><div class="bar"><i id="fill"></i></div>
+<dl><dt>Monthly payment</dt><dd id="mpay"></dd><dt>From Mom</dt><dd id="mmom"></dd><dt>Dad’s goal</dt><dd id="mgoal"></dd><dt>Dad added</dt><dd id="mdad"></dd></dl>
+<p id="duetext"></p><small id="why"></small><button type="button" id="paid"></button></section>
+<form id="add"><div class="seg"><button type="button" data-who="dad">From Dad</button><button type="button" data-who="mom">From Mom</button></div>
+<input type="number" id="amt" min="1" step="any" inputmode="decimal" placeholder="Amount ₱" required aria-label="Amount">
+<div id="quick" class="seg"><button type="button" data-amt="500">₱500</button><button type="button" data-amt="600">₱600</button><button type="button" data-amt="700">₱700</button></div>
+<input type="date" id="date" required aria-label="Date"><button id="savebtn">Add money</button><button type="button" id="cancel" hidden>Cancel</button></form>
+<section><h2>This month</h2><ul id="list"></ul><button type="button" id="report">Save PDF report</button></section>
+<details><summary>Dad’s earnings trends</summary><div class="seg"><button type="button" data-v="day" class="on">Daily</button><button type="button" data-v="week">Weekly</button><button type="button" data-v="month">Monthly</button></div><div id="chart"></div></details>
+</main>
+<dialog id="settings"><form method="dialog"><h2>Settings</h2>
+<label class="line">Sound<input type="checkbox" id="sound"></label>
+<label>Monthly payment (₱)<input type="number" id="pay" min="0"></label>
+<label>Payment if late (₱)<input type="number" id="late" min="0"></label>
+<button type="button" id="cal">Add reminders to phone calendar</button>
+<button type="button" id="export">Download backup</button><label id="restore">Restore a backup<input type="file" id="import" accept=".json"></label>
+<button>Done</button></form></dialog>
+<div id="toast" role="status"><span id="msg"></span><button type="button" id="undo">Undo</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script></body></html>
