@@ -2,18 +2,23 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
 <div id="welcome"><p id="hello"></p><blockquote id="verse"></blockquote><cite id="ref"></cite><button id="start">Start today’s journey</button></div>
-<main>
-<header><h1>Hulog</h1><input type="month" id="month" aria-label="Month"><button type="button" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></header>
-<section id="plate"><span>Still needed</span><strong id="left"></strong><div class="bar"><i id="fill"></i></div>
-<dl><dt>Monthly payment</dt><dd id="mpay"></dd><dt>From Mom</dt><dd id="mmom"></dd><dt>Dad’s goal</dt><dd id="mgoal"></dd><dt>Dad added</dt><dd id="mdad"></dd></dl>
-<p id="duetext"></p><small id="why"></small><button type="button" id="paid"></button></section>
-<form id="add"><div class="seg"><button type="button" data-who="dad">From Dad</button><button type="button" data-who="mom">From Mom</button></div>
+<main><header><h1>Hulog</h1><select id="month" aria-label="Month"><option value="2026-11">November 2026</option><option value="2026-12">December 2026</option><option value="2027-01">January 2027</option><option value="2027-02">February 2027</option><option value="2027-03">March 2027</option><option value="2027-04">April 2027</option><option value="2027-05">May 2027</option><option value="2027-06">June 2027</option><option value="2027-07">July 2027</option><option value="2027-08">August 2027</option><option value="2027-09">September 2027</option><option value="2027-10">October 2027</option></select><button type="button" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 3h4.8l.5 2.4 1.7 1 2.3-.8 2.4 4.2-1.8 1.6v2l1.8 1.6-2.4 4.2-2.3-.8-1.7 1-.5 2.4H9.6l-.5-2.4-1.7-1-2.3.8-2.4-4.2 1.8-1.6v-2L2.7 9.800l2.4-4.2 2.3.8 1.7-1zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button></header>
+<div class="page" data-page="home">
+<button type="button" id="bk">No backup yet <b>Download</b></button>
+<section id="plate"><div class="donut"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="track"/><circle cx="60" cy="60" r="50" id="rmom" pathLength="100"/><circle cx="60" cy="60" r="50" id="rdad" pathLength="100"/></svg><div><small>Still needed</small><strong id="left"></strong><small id="pct"></small></div></div>
+<div class="chips"><div class="m">Mom<b id="mmom"></b></div><div class="d">Dad<b id="mdad"></b></div><div>Monthly<b id="mpay"></b></div></div><button type="button" id="paid"></button></section>
+<section><div class="tiles"><div><b id="dleft"></b><span id="dlabel"></span></div><div><b id="perday"></b><span>a day needed</span></div></div><div id="strip"></div><div class="key"><i class="k-now"></i>Today<i class="k-pay"></i>Pay day<i class="k-hol"></i>Holiday</div></section>
+<section><h2>Contract <span id="count"></span></h2><div id="months"></div></section>
+<div hidden><i id="fill"></i><span id="mgoal"></span><p id="duetext"></p><small id="why"></small><small id="contract"></small></div>
+</div>
+<div class="page" data-page="stats" hidden><section><h2>Dad’s earnings</h2><div class="seg"><button type="button" data-v="day" class="on">D</button><button type="button" data-v="week">W</button><button type="button" data-v="month">M</button></div><div id="chart"></div></section></div>
+<div class="page" data-page="history" hidden><section><h2>This month</h2><ul id="list"></ul><button type="button" id="report">Save PDF report</button></section></div>
+</main>
+<nav id="dial"><div id="menu"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></button><button type="button" data-go="stats" aria-label="Stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Stats</span></button><button type="button" data-go="history" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>History</span></button></div><button type="button" id="fab" aria-label="Add money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></nav>
+<dialog id="addbox"><form id="add"><p id="warn" role="alert"></p><div class="seg"><button type="button" data-who="dad">From Dad</button><button type="button" data-who="mom">From Mom</button></div>
 <input type="number" id="amt" min="1" step="any" inputmode="decimal" placeholder="Amount ₱" required aria-label="Amount">
 <div id="quick" class="seg"><button type="button" data-amt="500">₱500</button><button type="button" data-amt="600">₱600</button><button type="button" data-amt="700">₱700</button></div>
-<input type="date" id="date" required aria-label="Date"><button id="savebtn">Add money</button><button type="button" id="cancel" hidden>Cancel</button></form>
-<section><h2>This month</h2><ul id="list"></ul><button type="button" id="report">Save PDF report</button></section>
-<details><summary>Dad’s earnings trends</summary><div class="seg"><button type="button" data-v="day" class="on">Daily</button><button type="button" data-v="week">Weekly</button><button type="button" data-v="month">Monthly</button></div><div id="chart"></div></details>
-</main>
+<input type="date" id="date" required aria-label="Date"><button id="savebtn">Add money</button><button type="button" id="cancel" hidden>Cancel</button></form></dialog>
 <dialog id="settings"><form method="dialog"><h2>Settings</h2>
 <label class="line">Sound<input type="checkbox" id="sound"></label>
 <label>Monthly payment (₱)<input type="number" id="pay" min="0"></label>
